@@ -9,6 +9,8 @@ AKOOL provides a **Model Context Protocol (MCP)** server that exposes face swap,
 
 Add the server URL to your client and sign in with your AKOOL account in the browser. You don't need API credentials.
 
+Your AKOOL workspace needs a Pro Max, Business or Enterprise plan. Generations use your AKOOL credits.
+
 <Note>
   Using ChatGPT, Claude, Claude Code, Codex or Grok? [Plugin](/plugin) has the
   shortest steps for each.
@@ -38,7 +40,7 @@ When the client connects, it opens AKOOL in your browser. Sign in, select **Auth
 
 ### API credentials
 
-Use API credentials only when a browser sign-in isn't possible, such as in scripts or CI, or when your client doesn't support it. Creating them needs a Pro Max, Business or Enterprise plan. Get them from your [AKOOL dashboard](https://akool.com/workspace/current/api/credentials), the same ones the CLI uses:
+Use API credentials only when a browser sign-in isn't possible, such as in scripts or CI, or when your client doesn't support it. Get them from your [AKOOL dashboard](https://akool.com/workspace/current/api/credentials), the same ones the CLI uses:
 
 | Header            | Description                         |
 | ----------------- | ----------------------------------- |
@@ -81,41 +83,42 @@ http_headers = { "x-client-id" = "YOUR_CLIENT_ID", "x-client-secret" = "YOUR_CLI
 
 ## Available Tools
 
-| Category           | Description                                 | Tool                             |
-| ------------------ | ------------------------------------------- | -------------------------------- |
-| **Account**        | Get account credit balance                  | `account_credit`                 |
-|                    | List available AI models                    | `account_models`                 |
-| **Image**          | Generate image from text or reference image | `image_create`                   |
-|                    | Get image generation result                 | `image_info`                     |
-| **Voice**          | List available TTS voices                   | `voice_list`                     |
-|                    | Convert text to speech                      | `audio_tts`                      |
-|                    | Get TTS result                              | `voice_result`                   |
-| **Face Swap**      | Swap face in an image                       | `faceswap_image`                 |
-|                    | Face swap in images or videos (multi-face)  | `faceswap_plus`                  |
-|                    | Get face swap result                        | `faceswap_result`                |
-|                    | Delete a face swap record                   | `faceswap_delete`                |
-| **Avatar**         | List digital avatars                        | `avatar_list`                    |
-|                    | Get avatar detail                           | `avatar_detail`                  |
-| **Video**          | Generate a video from a text prompt         | `video_text2video_create`        |
-|                    | Create a talking photo video                | `video_talking_photo_create`     |
-|                    | Create a talking avatar video               | `video_talking_avatar_create`    |
-|                    | Get video generation result                 | `video_result`                   |
-| **Image to Video** | Create a video from an image                | `video_image2video_create`       |
-|                    | Get image-to-video result                   | `video_image2video_results`      |
-|                    | List available video effects                | `video_image2video_effects`      |
-|                    | Update audio on a video                     | `video_image2video_update_audio` |
-|                    | Delete an image-to-video record             | `video_image2video_delete`       |
-| **Motion Swap**    | List motion swap models                     | `video_motion_swap_models`       |
-|                    | Animate a person with a video's motion      | `video_motion_swap_create`       |
-| **Video Editing**  | Get the video editing guide                 | `video_edit_guide`               |
-|                    | Analyze a video                             | `video_analyze`                  |
-|                    | Look at frames of a video                   | `video_frames`                   |
-|                    | Render an edited video                      | `video_render`                   |
-|                    | Get video analysis or render result         | `video_edit_result`              |
-| **Face Detection** | Detect faces in an image                    | `facedetect_detect`              |
-|                    | Analyze faces across multiple frames        | `facedetect_analyze`             |
-| **Files**          | Upload a local file                         | `file_upload`                    |
-|                    | Show results in the chat                    | `show_result`                    |
+| Category              | Description                                | Tool                          |
+| --------------------- | ------------------------------------------ | ----------------------------- |
+| **Account**           | Get account credit balance                 | `account_credit`              |
+| **Images and Videos** | Find a model and what it takes             | `generate_models`             |
+|                       | Get the price of a job                     | `generate_quote`              |
+|                       | Create images from text                    | `generate_text_to_image`      |
+|                       | Edit images                                | `generate_image_to_image`     |
+|                       | Create a video from text                   | `generate_text_to_video`      |
+|                       | Animate an image into a video              | `generate_image_to_video`     |
+|                       | Transform a video                          | `generate_video_to_video`     |
+|                       | Create a video from references             | `generate_reference_to_video` |
+|                       | Get image or video results                 | `generate_result`             |
+| **Voice**             | List available TTS voices                  | `voice_list`                  |
+|                       | Convert text to speech                     | `audio_tts`                   |
+|                       | Get TTS result                             | `voice_result`                |
+| **Face Swap**         | Swap face in an image                      | `faceswap_image`              |
+|                       | Face swap in images or videos (multi-face) | `faceswap_plus`               |
+|                       | Get face swap result                       | `faceswap_result`             |
+|                       | Delete a face swap record                  | `faceswap_delete`             |
+| **Avatar**            | List digital avatars                       | `avatar_list`                 |
+|                       | Get avatar detail                          | `avatar_detail`               |
+|                       | Create a talking photo video               | `video_talking_photo_create`  |
+|                       | Create a talking avatar video              | `video_talking_avatar_create` |
+|                       | Get avatar or motion swap video result     | `video_result`                |
+| **Motion Swap**       | List motion swap models                    | `video_motion_swap_models`    |
+|                       | Animate a person with a video's motion     | `video_motion_swap_create`    |
+| **Video Editing**     | Get the video editing guide                | `video_edit_guide`            |
+|                       | Analyze a video                            | `video_analyze`               |
+|                       | Look at frames of a video                  | `video_frames`                |
+|                       | Render an edited video                     | `video_render`                |
+|                       | Get video analysis or render result        | `video_edit_result`           |
+| **Face Detection**    | Detect faces in an image                   | `facedetect_detect`           |
+|                       | Analyze faces across multiple frames       | `facedetect_analyze`          |
+| **Files**             | Upload a local file                        | `file_upload`                 |
+|                       | Upload files from a card in the chat       | `file_upload_card`            |
+|                       | Show results in the chat                   | `show_result`                 |
 
 ---
 
@@ -300,7 +303,7 @@ Ask AKOOL to generate an image: cinematic portrait of an astronaut on Mars, gold
 **Image to video**
 
 ```
-Use AKOOL to turn hero.jpg into a video clip with the "zoom" effect
+Use AKOOL to turn hero.jpg into a 5-second video with a slow zoom in, and tell me the price first
 ```
 
 **Text to speech**
@@ -319,7 +322,7 @@ Use AKOOL to detect all faces in photo.jpg and return their bounding boxes
 **Check account**
 
 ```
-Check my AKOOL credit balance and list available AI models
+Check my AKOOL credit balance and list the image-to-video models
 ```
 
 ---
