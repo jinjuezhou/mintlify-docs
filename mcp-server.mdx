@@ -1,29 +1,53 @@
 ---
 title: "MCP"
-description: "Connect AKOOL AI capabilities to Claude, Cursor, Codex, and any MCP-compatible client."
+description: "Connect AKOOL AI capabilities to Claude, Codex, Grok Build (formerly Cursor), and any MCP-compatible client by signing in with your AKOOL account."
 ---
 
 ## Overview
 
 AKOOL provides a **Model Context Protocol (MCP)** server that exposes face swap, image generation, TTS, and more as native tools inside AI assistants — no manual API calls needed.
 
+Add the server URL to your client and sign in with your AKOOL account in the browser. You don't need API credentials.
+
 <Note>
-  Using ChatGPT, Claude, Claude Code or Codex? Sign in with your AKOOL account
-  instead of using API credentials. See [Plugin](/plugin).
+  Using ChatGPT, Claude, Claude Code, Codex or Grok? [Plugin](/plugin) has the
+  shortest steps for each.
 </Note>
 
-## Credentials
+## Server Config
 
-MCP uses the same credentials as the CLI. Get them from your [AKOOL dashboard](https://akool.com/workspace/current/api/credentials):
+```json
+{
+  "mcpServers": {
+    "akool-mcp": {
+      "type": "http",
+      "url": "https://openapi.akool.com/mcp/v1"
+    }
+  }
+}
+```
+
+When the client connects, it opens AKOOL in your browser. Sign in, select **Authorize Access**, and go back to the client.
+
+<Warning>
+  Don't add `x-client-id` or `x-client-secret` when you sign in with your
+  account. If they are set and wrong, for example an environment variable that
+  isn't defined, the server answers `Invalid clientId or clientSecret` and the
+  client never asks you to sign in.
+</Warning>
+
+### API credentials
+
+Use API credentials only when a browser sign-in isn't possible, such as in scripts or CI, or when your client doesn't support it. Creating them needs a Pro Max, Business or Enterprise plan. Get them from your [AKOOL dashboard](https://akool.com/workspace/current/api/credentials), the same ones the CLI uses:
 
 | Header            | Description                         |
 | ----------------- | ----------------------------------- |
 | `x-client-id`     | Your Client ID (`clientId`)         |
 | `x-client-secret` | Your Client Secret (`clientSecret`) |
 
-## Server Config
+<CodeGroup>
 
-```json
+```json JSON config
 {
   "mcpServers": {
     "akool-mcp": {
@@ -37,6 +61,21 @@ MCP uses the same credentials as the CLI. Get them from your [AKOOL dashboard](h
   }
 }
 ```
+
+```bash Claude Code
+claude mcp add \
+  --header "x-client-id: YOUR_CLIENT_ID" \
+  --header "x-client-secret: YOUR_CLIENT_SECRET" \
+  --transport http akool-mcp https://openapi.akool.com/mcp/v1
+```
+
+```toml Codex
+[mcp_servers.akool-mcp]
+url = "https://openapi.akool.com/mcp/v1"
+http_headers = { "x-client-id" = "YOUR_CLIENT_ID", "x-client-secret" = "YOUR_CLIENT_SECRET" }
+```
+
+</CodeGroup>
 
 ---
 
@@ -83,8 +122,8 @@ MCP uses the same credentials as the CLI. Get them from your [AKOOL dashboard](h
 ## Setup Guides
 
 <Note>
-  **CLI quick-add** is only supported by **Claude Code**. All other clients
-  (Cursor, Windsurf, Codex, Kiro) require editing a config file.
+  **Claude Code**, **Codex** and the **Grok Build terminal** add the server with
+  one command. The other clients need a config file or a settings page.
 </Note>
 
 ### Claude Code
@@ -98,13 +137,11 @@ npm install -g @anthropic-ai/claude-code
 **Add AKOOL MCP**
 
 ```bash
-claude mcp add \
-  --header "x-client-id: YOUR_CLIENT_ID" \
-  --header "x-client-secret: YOUR_CLIENT_SECRET" \
-  --transport http akool-mcp https://openapi.akool.com/mcp/v1
+claude mcp add --transport http --scope user akool-mcp https://openapi.akool.com/mcp/v1
+claude mcp login akool-mcp
 ```
 
-Verify:
+Finish signing in to AKOOL in the browser that opens. Then verify:
 
 ```bash
 claude mcp list
@@ -123,12 +160,11 @@ Download and install from [claude.ai/download](https://claude.ai/download).
 
 1. Go to **Customize** → **Connectors** → **+ Add** → **Add custom connector**.
 2. Name it `akool-mcp` and enter `https://openapi.akool.com/mcp/v1` as the URL.
-3. Under **Request headers**, add `x-client-id` and `x-client-secret` with your credentials.
-4. Choose **No sign in**, then add the connector.
+3. Finish adding it, then sign in to your AKOOL account when asked.
 
 ---
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 **Install**
 
@@ -136,24 +172,28 @@ Download from [cursor.com](https://www.cursor.com/), install and open.
 
 **Add AKOOL MCP**
 
-Go to **Settings** → **MCP** → **Add new global MCP server**, or edit `~/.cursor/mcp.json`:
+Edit `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "akool-mcp": {
       "type": "http",
-      "url": "https://openapi.akool.com/mcp/v1",
-      "headers": {
-        "x-client-id": "YOUR_CLIENT_ID",
-        "x-client-secret": "YOUR_CLIENT_SECRET"
-      }
+      "url": "https://openapi.akool.com/mcp/v1"
     }
   }
 }
 ```
 
-Restart Cursor. In the **Agent** panel, AKOOL tools will appear under **Available Tools**.
+Sign in to AKOOL in the browser when asked. The server is listed under **Customize** → **MCPs**.
+
+In the Grok Build terminal, run this instead:
+
+```bash
+grok mcp add --transport http akool-mcp https://openapi.akool.com/mcp/v1
+```
+
+It opens the browser to sign in on first use. To sign in yourself, open `/mcps`, select the server and press `i`.
 
 ---
 
@@ -163,7 +203,7 @@ Restart Cursor. In the **Agent** panel, AKOOL tools will appear under **Availabl
 
 Download from [codeium.com/windsurf](https://codeium.com/windsurf), install and open.
 
-**Add AKOOL MCP**
+**Add AKOOL MCP with API credentials**
 
 Go to **Windsurf Settings** → **MCP** → **Add Server**, or edit `~/.codeium/windsurf/mcp_config.json`:
 
@@ -196,15 +236,11 @@ npm install -g @openai/codex
 
 **Add AKOOL MCP**
 
-Edit `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.akool-mcp]
-url = "https://openapi.akool.com/mcp/v1"
-http_headers = { "x-client-id" = "YOUR_CLIENT_ID", "x-client-secret" = "YOUR_CLIENT_SECRET" }
+```bash
+codex mcp add akool-mcp --url https://openapi.akool.com/mcp/v1
 ```
 
-Codex will automatically load MCP servers on startup.
+Finish signing in to AKOOL in the browser that opens. Codex loads the server the next time it starts.
 
 ---
 
@@ -223,17 +259,13 @@ Create or edit `~/.kiro/settings/mcp.json` (global) or `.kiro/settings/mcp.json`
   "mcpServers": {
     "akool-mcp": {
       "type": "http",
-      "url": "https://openapi.akool.com/mcp/v1",
-      "headers": {
-        "x-client-id": "YOUR_CLIENT_ID",
-        "x-client-secret": "YOUR_CLIENT_SECRET"
-      }
+      "url": "https://openapi.akool.com/mcp/v1"
     }
   }
 }
 ```
 
-Restart Kiro. In the **Agent** panel, AKOOL tools will be listed under **MCP Tools**.
+Restart Kiro and sign in to AKOOL in the browser when asked. In the **Agent** panel, AKOOL tools will be listed under **MCP Tools**.
 
 ---
 
@@ -294,7 +326,7 @@ Check my AKOOL credit balance and list available AI models
 
 ## Tips
 
+- If a tool call returns `401 Unauthorized`, sign in again. With API credentials, check them at the [AKOOL dashboard](https://akool.com/workspace/current/api/credentials).
 - Never commit `x-client-id` / `x-client-secret` to source control. Store them in environment variables and reference via your MCP client's env substitution (e.g. `$AKOOL_CLIENT_ID`).
-- Run `akool-cli credit` first to confirm your credentials are valid before configuring any MCP client.
+- With API credentials, run `akool-cli credit` first to confirm they are valid before configuring any MCP client.
 - Most AKOOL tools are **async** — the assistant will call `*_result` tools automatically to poll until the job completes.
-- If a tool call returns `401 Unauthorized`, verify credentials at the [AKOOL dashboard](https://akool.com/workspace/current/api/credentials).
