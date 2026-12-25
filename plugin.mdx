@@ -1,18 +1,18 @@
 ---
 title: "Plugin"
-description: "Use AKOOL in ChatGPT, Claude, Claude Code and Codex by signing in with your AKOOL account."
+description: "Use AKOOL in ChatGPT, Claude, Claude Code, Codex, Grok and Grok Build (formerly Cursor) by signing in with your AKOOL account."
 ---
 
 ## Overview
 
-The **AKOOL plugin** brings AKOOL's image, video, talking avatar, voiceover and face swap tools into ChatGPT, Claude, Claude Code and Codex. You connect by signing in with your AKOOL account, so you don't need AKOOL API credentials.
+The **AKOOL plugin** brings AKOOL's image, video, talking avatar, voiceover and face swap tools into ChatGPT, Claude, Claude Code, Codex, Grok and Grok Build (formerly Cursor). You connect by signing in with your AKOOL account, so you don't need AKOOL API credentials.
 
 **Requirements:**
 
 - An AKOOL Pro Max, Business or Enterprise plan. Generations use your AKOOL credits.
-- ChatGPT, Claude (web or desktop app), Claude Code or Codex.
+- ChatGPT, Claude (web or desktop app), Claude Code, Codex, Grok or Grok Build (formerly Cursor).
 
-For one-click buttons, see [akool.com/plugin](https://akool.com/plugin).
+For one-click buttons for ChatGPT, Claude, Claude Code and Codex, see [akool.com/plugin](https://akool.com/plugin).
 
 ---
 
@@ -65,6 +65,44 @@ Open the [AKOOL plugin in Codex](codex://plugins/install/akool?marketplace=opena
 ```bash
 codex mcp add akool --url https://openapi.akool.com/mcp/v1
 ```
+
+---
+
+### Grok
+
+1. In Grok's connector settings, select **New Connector**, then **Custom**.
+2. Enter `https://openapi.akool.com/mcp/v1` as the server URL.
+3. Sign in to your AKOOL account when asked, then start a new chat.
+
+---
+
+### Grok Build (formerly Cursor)
+
+Add AKOOL to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "akool": {
+      "url": "https://openapi.akool.com/mcp/v1"
+    }
+  }
+}
+```
+
+Or, in the Grok Build terminal:
+
+```bash
+grok mcp add --transport http akool https://openapi.akool.com/mcp/v1
+```
+
+Sign in to your AKOOL account in the browser when asked.
+
+<Note>
+  If you added AKOOL before with `x-client-id` and `x-client-secret`, delete
+  those headers first. With wrong or empty credentials there, Grok Build never
+  asks you to sign in.
+</Note>
 
 ---
 
