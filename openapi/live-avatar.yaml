@@ -445,7 +445,7 @@ components:
         duration:
           type: number
           maximum: 3600
-          description: "Session duration in seconds (max: 3600). Credits are pre-charged for the full duration, but any unused credits will be refunded after the session ends. Rates depend on your subscription plan."
+          description: "Session duration in seconds, a positive number (max: 3600). Credits are pre-charged for the full duration, but any unused credits will be refunded after the session ends. Rates depend on your subscription plan."
         knowledge_id:
           type: string
           description: Knowledge base ID to provide context for AI responses. Create and manage knowledge bases using the Knowledge Base API. When provided, the AI will use documents and URLs from the knowledge base to enhance response accuracy.
