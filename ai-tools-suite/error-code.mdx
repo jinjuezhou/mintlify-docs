@@ -7,7 +7,7 @@ description: 'Error codes and meanings'
 
 <Note> Please note that if the value of the response code is not equal to 1000, the request is failed or wrong</Note>
 
-<Note>A request body can be up to 10 MB. A larger one is refused with `"status": 413` and the message "request entity too large". Send images, audio and videos as URLs.</Note>
+<Note>For endpoints under `/api/open`, a request body can be up to 10 MB. A larger one is refused with `"status": 413` and the message "request entity too large". These endpoints take images, audio and videos as URLs.</Note>
 
 | **Parameter** | **Value** | **Description**                                      |
 |---------------|-----------|------------------------------------------------------|
