@@ -218,7 +218,7 @@ POST https://openapi.akool.com/api/open/v3/faceswap/live/update
 
 | **Parameter** | **Type** | **Description** |
 |----------|----------|----------|
-| _id | String | Session ID |
+| _id | String | ID of a session created by your own account |
 | sourceImage | Array | Source image information array, each element contains path and opts properties |
 
 **Example Request**
@@ -264,7 +264,7 @@ POST https://openapi.akool.com/api/open/v3/faceswap/live/close
 
 | **Parameter** | **Type** | **Description** |
 |----------|----------|----------|
-| _id | String | Session ID |
+| _id | String | ID of a session created by your own account |
 
 **Example Request**
 
@@ -504,6 +504,8 @@ def close_session(token, session_id):
 |---------------|-----------|--------------------------------------------------------------|
 | code          | 1000      | Success                                                      |
 | code          | 1003      | Parameter error or parameter cannot be empty                 |
+| code          | 1004      | The session does not exist or belongs to another account     |
+| code          | 1005      | Too many requests at once, or the session to close is still being created. Try again later |
 | code          | 1101      | Invalid authorization or the request token has expired        |
 | code          | 1102      | Authorization cannot be empty                                |
 | code          | 1104      | Insufficient quota                                           |

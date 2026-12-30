@@ -20,9 +20,11 @@ POST https://openapi.akool.com/api/open/v4/image2Video/updateVideoAudio
 
 | **Parameter** | **Type** | **Required** | **Description**                                                                                                                                        |
 |---------------|----------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| pre_video_id  | String   | true         | Image to Video result _id |
+| pre_video_id  | String   | true         | _id of a completed Image to Video result of your own account |
 | audio_url     | String   | true         | Audio URL, required when audio_type = 2 |
 | audio_type    | Integer  | true         | 1 = AI Generate, 2 = user custom upload |
+
+Adding audio costs credits: `deduction_credit` in the response shows how many. If your balance is too low, the request is refused and nothing is created.
 
 ## Response Attributes
 

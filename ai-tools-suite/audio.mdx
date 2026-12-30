@@ -147,7 +147,7 @@ POST https://openapi.akool.com/api/open/v3/audio/create
 |---------------|----------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
 | input_text    | String   |           | Enter what talkingphoto to say, The text content is limited to 5000 words.                                                                                                                      |
 | voice_id      | String   |           | Voice id: get from [Voice List API](/ai-tools-suite/voiceLab#get-voice-list) api，the field is 【voice_id】 |
-| rate          | String   |           | Voice speaking speed【field value ranges（0%-100%）】                                                                                                   |
+| rate          | String   |           | Voice speaking speed, above 0% and up to 100%, e.g. "100%". Any other value returns a parameter error.                                                                                                   |
 | webhookUrl    | String   |           | Callback url address based on HTTP request          |
 
 **Response Attributes**
@@ -310,7 +310,7 @@ POST https://openapi.akool.com/api/open/v3/audio/clone
 | **Parameter** | **Type** | **Required** | **Value** | **Description**                                                                                                                                        |
 | ------------- | -------- | ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | input_text    | String   | true         |           | Enter what avatar in video to say, The text content is limited to 5000 words.   |
-| rate          | String   | true         |           | Voice speaking speed【field value ranges（0%-100%）】 |
+| rate          | String   | true         |           | Voice speaking speed, above 0% and up to 100%, e.g. "100%". Any other value returns a parameter error. |
 | voice_url      | String   | false       |           |  Voice url address |
 | webhookUrl    | String   |      false        |           | Callback url address based on HTTP request          |
 
